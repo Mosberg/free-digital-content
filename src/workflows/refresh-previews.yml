@@ -1,0 +1,22 @@
+name: Refresh directory previews
+on:
+  schedule: [{ cron: "17 */12 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: public/directory
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node fetch-previews.mjs
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -A .
+          git diff --cached --quiet || (git commit -m "Refresh previews" && git push)
