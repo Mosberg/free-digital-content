@@ -23,7 +23,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 9rem;
+  scroll-padding-top: 12rem;
 }
 body {
   margin: 0;
@@ -51,6 +51,7 @@ h2,
 h3 {
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 h1 {
   font-size: clamp(2.6rem, 8vw, 5.5rem);
@@ -79,6 +80,46 @@ section > p {
   border-radius: 4px;
   margin: 0 0.5rem 0.5rem 0;
 }
+.project-callout {
+  margin-block: 2rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.project-callout h2 {
+  margin: 0.35rem 0 0.75rem;
+  max-inline-size: 24ch;
+}
+.project-callout p {
+  max-inline-size: 72ch;
+}
+.project-callout .eyebrow {
+  margin: 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block: 1rem 0.5rem;
+}
+.project-actions .go {
+  margin: 0;
+}
+.project-source {
+  font-weight: 700;
+}
+.project-callout .project-note {
+  margin-block-end: 0;
+  color: var(--soft);
+  font-size: 0.92rem;
+}
 .bar {
   position: sticky;
   inset-block-start: 0;
@@ -88,6 +129,12 @@ section > p {
   padding: 0.6rem 0;
   margin-block-start: 2rem;
 }
+.bar .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}
 input[type="search"] {
   font: inherit;
   padding: 0.5rem;
@@ -96,18 +143,33 @@ input[type="search"] {
   background: var(--card);
   color: var(--ink);
   inline-size: min(100%, 22rem);
-  margin-inline-end: 1rem;
+  margin-inline-end: 0;
 }
 label {
-  margin-inline-end: 1rem;
-  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-inline-end: 0;
+}
+input[type="checkbox"] {
+  accent-color: var(--link);
 }
 nav {
   display: flex;
+  flex-basis: 100%;
   gap: 1rem;
   overflow-x: auto;
   white-space: nowrap;
   padding: 0.5rem 0 0;
+}
+nav a {
+  flex: 0 0 auto;
+}
+.live-giveaways h2 {
+  margin-block-start: 2rem;
+}
+.live-giveaways > p {
+  color: var(--soft);
 }
 .cards {
   list-style: none;
@@ -179,6 +241,27 @@ footer {
   border-block-start: 1px solid var(--line);
   padding-block-start: 0.5rem;
   overflow-wrap: anywhere;
+}
+@media (max-width: 40rem) {
+  .wrap {
+    padding-inline: 1rem;
+  }
+  .bar .wrap {
+    gap: 0.45rem 0.7rem;
+  }
+  input[type="search"] {
+    flex-basis: 100%;
+  }
+  .project-actions {
+    align-items: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }
 [hidden] {
   display: none !important;
