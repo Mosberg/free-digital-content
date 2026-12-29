@@ -1,8 +1,14 @@
 # Free Digital Content
 
+![Free Digital Content and Free Digital Content Claimer brand artwork by Mosberg](src/assets/branding/social-card.png)
+
 This static site complements [Free Digital Content Claimer](https://github.com/Mosberg/free-digital-content-claim).
 The extension claims only eligible free offers from its supported stores; directory entries
 and the live giveaway feed are read-only and do not trigger extension claims.
+
+**Created and maintained by [Mosberg](https://github.com/Mosberg).** Discover more. Keep it free.
+The [shared brand guidelines](https://github.com/Mosberg/free-digital-content-claim/blob/main/docs/brand-guidelines.md)
+cover the original logo, colors, typography, and asset usage.
 
 ## Local preview
 

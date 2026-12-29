@@ -59,6 +59,17 @@ a {
   margin: auto;
   padding: 0 1.25rem;
 }
+.brand-lockup {
+  display: block;
+  inline-size: min(100%, 34rem);
+  block-size: auto;
+  margin-block: 2rem 0.75rem;
+}
+.brand-lockup img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
 h1,
 h2,
 h3 {
@@ -69,7 +80,7 @@ h3 {
 h1 {
   font-size: clamp(2.6rem, 8vw, 5.5rem);
   font-weight: 800;
-  margin: 3rem 0 1rem;
+  margin: 1rem 0;
   max-inline-size: 12ch;
 }
 h2 {
