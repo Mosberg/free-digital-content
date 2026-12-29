@@ -1,0 +1,31 @@
+name: Refresh directory data
+
+on:
+  schedule:
+    - cron: "17 */12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node src/scripts/fetch-previews.mjs
+      - name: Commit refreshed data
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add giveaways.json previews.json
+          if git diff --cached --quiet; then
+            echo "No directory data changes."
+          else
+            git commit -m "chore: refresh directory data"
+            git push
+          fi
