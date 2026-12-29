@@ -21,13 +21,10 @@ function filter() {
   });
 
   document.querySelectorAll("main section").forEach((section) => {
-    section
-      .querySelectorAll(":scope > :not(h2, .cards)")
-      .forEach((element) => {
-        element.hidden = active;
-      });
-    section.hidden =
-      active && !section.querySelector(".item:not([hidden])");
+    section.querySelectorAll(":scope > :not(h2, .cards)").forEach((element) => {
+      element.hidden = active;
+    });
+    section.hidden = active && !section.querySelector(".item:not([hidden])");
   });
 
   count.textContent = active
@@ -101,9 +98,9 @@ function formatDate(value, options = { dateStyle: "medium" }) {
 
 async function loadPreviews() {
   try {
-    const previews = await readJson("previews.json");
+    const previews = await readJson("src/data/previews.json");
     if (!previews || typeof previews !== "object" || Array.isArray(previews)) {
-      throw new Error("previews.json must contain an object");
+      throw new Error("src/data/previews.json must contain an object");
     }
 
     document.querySelectorAll(".item").forEach((card) => {
@@ -138,13 +135,21 @@ async function loadPreviews() {
 }
 
 function parseEndDate(value) {
-  if (typeof value !== "string" || !value.trim() || /^n\/?a$/i.test(value.trim())) {
+  if (
+    typeof value !== "string" ||
+    !value.trim() ||
+    /^n\/?a$/i.test(value.trim())
+  ) {
     return null;
   }
 
   const raw = value.trim();
-  const localApiTimestamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(raw);
-  const timestamp = Date.parse(localApiTimestamp ? `${raw.replace(" ", "T")}Z` : raw);
+  const localApiTimestamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(
+    raw,
+  );
+  const timestamp = Date.parse(
+    localApiTimestamp ? `${raw.replace(" ", "T")}Z` : raw,
+  );
   return Number.isFinite(timestamp) ? timestamp : null;
 }
 
@@ -186,9 +191,9 @@ function makeGiveawayCard(giveaway) {
 
 async function loadGiveaways() {
   try {
-    const data = await readJson("giveaways.json");
+    const data = await readJson("src/data/giveaways.json");
     if (!data || !Array.isArray(data.items)) {
-      throw new Error("giveaways.json must contain an items array");
+      throw new Error("src/data/giveaways.json must contain an items array");
     }
 
     const now = Date.now();

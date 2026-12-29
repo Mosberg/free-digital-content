@@ -66,12 +66,14 @@ async function fetchUrl(url, accept) {
     signal: AbortSignal.timeout(15000),
     redirect: "follow",
     headers: {
-      "user-agent": "FreeDigitalContentDirectory/1.0 (+https://mosberg.github.io/free-digital-content/)",
+      "user-agent":
+        "FreeDigitalContentDirectory/1.0 (+https://mosberg.github.io/free-digital-content/)",
       accept,
     },
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  if (!publicHttpsUrl(response.url)) throw new Error("Redirected to a non-public URL");
+  if (!publicHttpsUrl(response.url))
+    throw new Error("Redirected to a non-public URL");
 
   const contentLength = Number(response.headers.get("content-length"));
   if (Number.isFinite(contentLength) && contentLength > MAX_RESPONSE_BYTES) {
@@ -156,8 +158,9 @@ function meta(html, key) {
 
 const page = await readFile(path.join(SITE_ROOT, "index.html"), "utf8");
 const urls = extractItemUrls(page).slice(0, MAX_PREVIEWS);
-const previews = await readJson("previews.json", {});
-if (!isRecord(previews)) throw new Error("previews.json must contain an object");
+const previews = await readJson("src/data/previews.json", {});
+if (!isRecord(previews))
+  throw new Error("src/data/previews.json must contain an object");
 for (const existingUrl of Object.keys(previews)) {
   if (!urls.includes(existingUrl)) delete previews[existingUrl];
 }
@@ -172,8 +175,11 @@ await Promise.all(
         const image = meta(text, "og:image") || meta(text, "twitter:image");
         const title =
           meta(text, "og:title") ||
-          decodeHtml(text.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1] ?? "");
-        const description = meta(text, "og:description") || meta(text, "description");
+          decodeHtml(
+            text.match(/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i)?.[1] ?? "",
+          );
+        const description =
+          meta(text, "og:description") || meta(text, "description");
         if (/just a moment|access denied|attention required/i.test(title)) {
           throw new Error("Provider requires a browser check");
         }
@@ -192,15 +198,15 @@ await Promise.all(
     }
   }),
 );
-await writeJson("previews.json", previews);
+await writeJson("src/data/previews.json", previews);
 console.log(`Previews refreshed: ${previewCount} of ${urls.length}`);
 
-const existingGiveaways = await readJson("giveaways.json", {
+const existingGiveaways = await readJson("src/data/giveaways.json", {
   checked: null,
   items: [],
 });
 if (!isRecord(existingGiveaways) || !Array.isArray(existingGiveaways.items)) {
-  throw new Error("giveaways.json must contain an items array");
+  throw new Error("src/data/giveaways.json must contain an items array");
 }
 
 try {
@@ -229,7 +235,8 @@ try {
         return true;
       }
       const endDate = giveaway.end_date.trim();
-      const localApiTimestamp = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(endDate);
+      const localApiTimestamp =
+        /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(?::\d{2})?$/.test(endDate);
       const end = Date.parse(
         localApiTimestamp ? `${endDate.replace(" ", "T")}Z` : endDate,
       );
@@ -249,12 +256,12 @@ try {
       status: "Active",
     }));
 
-  await writeJson("giveaways.json", {
+  await writeJson("src/data/giveaways.json", {
     checked: new Date().toISOString(),
     items,
   });
   console.log(`Giveaways refreshed: ${items.length}`);
 } catch (error) {
   console.warn(`Giveaway refresh failed; keeping saved data: ${error.message}`);
-  await writeJson("giveaways.json", existingGiveaways);
+  await writeJson("src/data/giveaways.json", existingGiveaways);
 }

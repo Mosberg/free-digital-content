@@ -1,6 +1,6 @@
-# Free Digital Content directory
+# Free Digital Content
 
-This static site complements [Free Game Claimer](https://github.com/spin311/epic-free-games-claim).
+This static site complements [Free Digital Content Claimer](https://github.com/Mosberg/free-digital-content-claim).
 The extension claims only eligible free offers from its supported stores; directory entries
 and the live giveaway feed are read-only and do not trigger extension claims.
 
@@ -13,7 +13,7 @@ python -m http.server 8000
 ```
 
 Open `http://localhost:8000/`. The page works without generated preview metadata; giveaway
-and preview data are stored in `giveaways.json` and `previews.json`.
+and preview data are stored in `src/data/giveaways.json` and `src/data/previews.json`.
 
 ## Refresh data
 
